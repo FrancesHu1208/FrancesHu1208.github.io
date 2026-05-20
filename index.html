@@ -1,0 +1,1932 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Frances Hu | Engineering Leader</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #0f172a;
+        --accent: #3b82f6;
+        --accent-light: #60a5fa;
+        --accent-gradient: linear-gradient(135deg, #3b82f6, #8b5cf6);
+        --bg: #ffffff;
+        --bg-alt: #f8fafc;
+        --text: #1e293b;
+        --text-secondary: #64748b;
+        --border: #e2e8f0;
+        --card-shadow:
+          0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+        --card-hover: 0 10px 40px rgba(0, 0, 0, 0.08);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family:
+          "Inter",
+          -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
+        color: var(--text);
+        background: var(--bg);
+        line-height: 1.7;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* ===== Navigation ===== */
+      nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-bottom: 1px solid var(--border);
+        z-index: 1000;
+        transition: all 0.3s ease;
+      }
+
+      nav.scrolled {
+        box-shadow: 0 1px 10px rgba(0, 0, 0, 0.05);
+      }
+
+      .nav-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 64px;
+      }
+
+      .nav-logo {
+        font-weight: 700;
+        font-size: 1.1rem;
+        color: var(--primary);
+        text-decoration: none;
+        letter-spacing: -0.02em;
+      }
+
+      .nav-logo span {
+        background: var(--accent-gradient);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+        list-style: none;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        color: var(--text-secondary);
+        font-size: 0.875rem;
+        font-weight: 500;
+        transition: color 0.2s;
+        position: relative;
+      }
+
+      .nav-links a:hover {
+        color: var(--accent);
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--accent-gradient);
+        transition: width 0.3s;
+        border-radius: 1px;
+      }
+
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+        gap: 5px;
+      }
+
+      .hamburger span {
+        width: 24px;
+        height: 2px;
+        background: var(--text);
+        transition: all 0.3s;
+        border-radius: 1px;
+      }
+
+      /* ===== Hero ===== */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        padding: 120px 2rem 80px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        right: -20%;
+        width: 800px;
+        height: 800px;
+        background: radial-gradient(
+          circle,
+          rgba(59, 130, 246, 0.06) 0%,
+          transparent 70%
+        );
+        border-radius: 50%;
+        pointer-events: none;
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        bottom: -30%;
+        left: -10%;
+        width: 600px;
+        height: 600px;
+        background: radial-gradient(
+          circle,
+          rgba(139, 92, 246, 0.05) 0%,
+          transparent 70%
+        );
+        border-radius: 50%;
+        pointer-events: none;
+      }
+
+      .hero-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: center;
+        position: relative;
+        z-index: 1;
+      }
+
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.375rem 1rem;
+        background: linear-gradient(
+          135deg,
+          rgba(59, 130, 246, 0.08),
+          rgba(139, 92, 246, 0.08)
+        );
+        border: 1px solid rgba(59, 130, 246, 0.15);
+        border-radius: 100px;
+        font-size: 0.8rem;
+        font-weight: 500;
+        color: var(--accent);
+        margin-bottom: 1.5rem;
+      }
+
+      .hero-badge::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        background: var(--accent);
+        border-radius: 50%;
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.4;
+        }
+      }
+
+      .hero h1 {
+        font-size: 3.5rem;
+        font-weight: 800;
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+        color: var(--primary);
+        margin-bottom: 1.5rem;
+      }
+
+      .hero h1 .gradient {
+        background: var(--accent-gradient);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .hero-description {
+        font-size: 1.15rem;
+        color: var(--text-secondary);
+        line-height: 1.8;
+        margin-bottom: 2rem;
+        max-width: 520px;
+      }
+
+      .hero-cta {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.75rem 1.75rem;
+        border-radius: 10px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.2s;
+        cursor: pointer;
+        border: none;
+      }
+
+      .btn-primary {
+        background: var(--accent-gradient);
+        color: #fff;
+        box-shadow: 0 4px 14px rgba(59, 130, 246, 0.3);
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+      }
+
+      .btn-outline {
+        background: transparent;
+        color: var(--text);
+        border: 1.5px solid var(--border);
+      }
+
+      .btn-outline:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+        background: rgba(59, 130, 246, 0.04);
+      }
+
+      /* Hero Stats */
+      .hero-stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+      }
+
+      .stat-card {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 1.75rem;
+        transition: all 0.3s;
+      }
+
+      .stat-card:hover {
+        box-shadow: var(--card-hover);
+        transform: translateY(-2px);
+        border-color: rgba(59, 130, 246, 0.2);
+      }
+
+      .stat-number {
+        font-size: 2.25rem;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        background: var(--accent-gradient);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        line-height: 1.2;
+      }
+
+      .stat-label {
+        font-size: 0.82rem;
+        color: var(--text-secondary);
+        margin-top: 0.25rem;
+        font-weight: 500;
+      }
+
+      /* ===== Sections ===== */
+      section {
+        padding: 100px 2rem;
+      }
+
+      .section-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .section-label {
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--accent);
+        margin-bottom: 0.75rem;
+      }
+
+      .section-title {
+        font-size: 2.25rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: var(--primary);
+        margin-bottom: 1rem;
+      }
+
+      .section-subtitle {
+        font-size: 1.05rem;
+        color: var(--text-secondary);
+        max-width: 600px;
+        margin-bottom: 3.5rem;
+      }
+
+      /* ===== About ===== */
+      #about {
+        background: var(--bg-alt);
+      }
+
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: start;
+      }
+
+      .about-text p {
+        color: var(--text-secondary);
+        margin-bottom: 1.25rem;
+        font-size: 1rem;
+      }
+
+      .about-highlights {
+        display: grid;
+        gap: 1rem;
+      }
+
+      .highlight-item {
+        display: flex;
+        gap: 1rem;
+        padding: 1.25rem;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        transition: all 0.3s;
+      }
+
+      .highlight-item:hover {
+        box-shadow: var(--card-hover);
+        border-color: rgba(59, 130, 246, 0.2);
+      }
+
+      .highlight-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        background: linear-gradient(
+          135deg,
+          rgba(59, 130, 246, 0.1),
+          rgba(139, 92, 246, 0.1)
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.25rem;
+        flex-shrink: 0;
+      }
+
+      .highlight-content h4 {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--primary);
+        margin-bottom: 0.2rem;
+      }
+
+      .highlight-content p {
+        font-size: 0.82rem;
+        color: var(--text-secondary);
+        margin: 0;
+        line-height: 1.5;
+      }
+
+      /* ===== Experience ===== */
+      .timeline {
+        position: relative;
+        padding-left: 2rem;
+      }
+
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: linear-gradient(
+          to bottom,
+          var(--accent),
+          rgba(139, 92, 246, 0.3),
+          transparent
+        );
+        border-radius: 1px;
+      }
+
+      .timeline-item {
+        position: relative;
+        padding-bottom: 3rem;
+      }
+
+      .timeline-item:last-child {
+        padding-bottom: 0;
+      }
+
+      .timeline-item::before {
+        content: "";
+        position: absolute;
+        left: -2rem;
+        top: 6px;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--accent);
+        border: 3px solid var(--bg);
+        box-shadow: 0 0 0 2px var(--accent);
+        transform: translateX(-5px);
+      }
+
+      .timeline-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 0.75rem;
+      }
+
+      .timeline-role {
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: var(--primary);
+      }
+
+      .timeline-company {
+        font-size: 0.95rem;
+        color: var(--accent);
+        font-weight: 600;
+      }
+
+      .timeline-date {
+        font-size: 0.82rem;
+        color: var(--text-secondary);
+        font-weight: 500;
+        background: var(--bg-alt);
+        padding: 0.25rem 0.75rem;
+        border-radius: 100px;
+        border: 1px solid var(--border);
+      }
+
+      .timeline-bullets {
+        list-style: none;
+        padding: 0;
+      }
+
+      .timeline-bullets li {
+        position: relative;
+        padding-left: 1.25rem;
+        margin-bottom: 0.6rem;
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+        line-height: 1.6;
+      }
+
+      .timeline-bullets li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 10px;
+        width: 5px;
+        height: 5px;
+        background: var(--accent);
+        border-radius: 50%;
+      }
+
+      /* ===== Impact / Results ===== */
+      #impact {
+        background: var(--bg-alt);
+      }
+
+      .impact-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+      }
+
+      .impact-card {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 2rem;
+        transition: all 0.3s;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .impact-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: var(--accent-gradient);
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+
+      .impact-card:hover {
+        box-shadow: var(--card-hover);
+        transform: translateY(-3px);
+      }
+
+      .impact-card:hover::before {
+        opacity: 1;
+      }
+
+      .impact-metric {
+        font-size: 2.5rem;
+        font-weight: 800;
+        background: var(--accent-gradient);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        line-height: 1.1;
+        margin-bottom: 0.5rem;
+      }
+
+      .impact-title {
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: var(--primary);
+        margin-bottom: 0.5rem;
+      }
+
+      .impact-desc {
+        font-size: 0.82rem;
+        color: var(--text-secondary);
+        line-height: 1.6;
+      }
+
+      /* ===== Projects ===== */
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+      }
+
+      .project-card {
+        background: var(--bg-alt);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 2rem;
+        transition: all 0.3s;
+        position: relative;
+      }
+
+      .project-card:hover {
+        box-shadow: var(--card-hover);
+        transform: translateY(-3px);
+        border-color: rgba(59, 130, 246, 0.2);
+      }
+
+      .project-tag {
+        display: inline-block;
+        font-size: 0.7rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        padding: 0.25rem 0.6rem;
+        border-radius: 6px;
+        margin-bottom: 1rem;
+      }
+
+      .tag-ai {
+        background: rgba(139, 92, 246, 0.1);
+        color: #7c3aed;
+      }
+      .tag-platform {
+        background: rgba(59, 130, 246, 0.1);
+        color: #2563eb;
+      }
+      .tag-sre {
+        background: rgba(16, 185, 129, 0.1);
+        color: #059669;
+      }
+      .tag-community {
+        background: rgba(245, 158, 11, 0.1);
+        color: #d97706;
+      }
+
+      .project-card h3 {
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 0.75rem;
+      }
+
+      .project-card p {
+        font-size: 0.88rem;
+        color: var(--text-secondary);
+        margin-bottom: 1.25rem;
+        line-height: 1.7;
+      }
+
+      .tech-stack {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      .tech-tag {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.72rem;
+        font-weight: 500;
+        padding: 0.2rem 0.6rem;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        color: var(--text-secondary);
+      }
+
+      /* ===== Awards ===== */
+      #awards {
+        background: var(--bg-alt);
+      }
+
+      .awards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+      }
+
+      .award-card {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 2rem;
+        display: flex;
+        gap: 1.25rem;
+        align-items: flex-start;
+        transition: all 0.3s;
+      }
+
+      .award-card:hover {
+        box-shadow: var(--card-hover);
+        transform: translateY(-2px);
+      }
+
+      .award-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #fbbf24, #f59e0b);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        flex-shrink: 0;
+      }
+
+      .award-card h3 {
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 0.35rem;
+      }
+
+      .award-card p {
+        font-size: 0.82rem;
+        color: var(--text-secondary);
+        line-height: 1.6;
+      }
+
+      .award-year {
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: var(--accent);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      /* ===== Skills ===== */
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.5rem;
+      }
+
+      .skill-category {
+        background: var(--bg-alt);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 1.75rem;
+        transition: all 0.3s;
+      }
+
+      .skill-category:hover {
+        box-shadow: var(--card-hover);
+        transform: translateY(-2px);
+      }
+
+      .skill-category h3 {
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .skill-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .skill-item {
+        font-size: 0.82rem;
+        color: var(--text-secondary);
+        padding: 0.35rem 0;
+        border-bottom: 1px solid rgba(226, 232, 240, 0.5);
+      }
+
+      .skill-item:last-child {
+        border-bottom: none;
+      }
+
+      /* ===== Quote ===== */
+      .quote-section {
+        background: var(--primary);
+        padding: 80px 2rem;
+        text-align: center;
+      }
+
+      .quote-inner {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .quote-text {
+        font-size: 1.5rem;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.95);
+        line-height: 1.7;
+        font-style: italic;
+        margin-bottom: 1.5rem;
+      }
+
+      .quote-attr {
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.5);
+        font-weight: 500;
+      }
+
+      /* ===== Contact ===== */
+      #contact {
+        text-align: center;
+      }
+
+      .contact-links {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+        margin-top: 2rem;
+      }
+
+      .contact-card {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 1rem 1.5rem;
+        background: var(--bg-alt);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        text-decoration: none;
+        color: var(--text);
+        transition: all 0.3s;
+        font-size: 0.9rem;
+        font-weight: 500;
+      }
+
+      .contact-card:hover {
+        box-shadow: var(--card-hover);
+        border-color: var(--accent);
+        color: var(--accent);
+        transform: translateY(-2px);
+      }
+
+      .contact-icon {
+        font-size: 1.25rem;
+      }
+
+      /* ===== Footer ===== */
+      footer {
+        padding: 2rem;
+        text-align: center;
+        border-top: 1px solid var(--border);
+        font-size: 0.82rem;
+        color: var(--text-secondary);
+      }
+
+      /* ===== Animations ===== */
+      .fade-up {
+        opacity: 0;
+        transform: translateY(30px);
+        transition:
+          opacity 0.6s ease,
+          transform 0.6s ease;
+      }
+
+      .fade-up.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* ===== Responsive ===== */
+      @media (max-width: 1024px) {
+        .hero-inner {
+          grid-template-columns: 1fr;
+          gap: 3rem;
+        }
+        .hero h1 {
+          font-size: 2.75rem;
+        }
+        .about-grid {
+          grid-template-columns: 1fr;
+          gap: 2.5rem;
+        }
+        .impact-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .skills-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 768px) {
+        .nav-links {
+          display: none;
+        }
+        .hamburger {
+          display: flex;
+        }
+        .nav-links.open {
+          display: flex;
+          flex-direction: column;
+          position: absolute;
+          top: 64px;
+          left: 0;
+          right: 0;
+          background: var(--bg);
+          padding: 1rem 2rem 1.5rem;
+          border-bottom: 1px solid var(--border);
+          box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+        .hero h1 {
+          font-size: 2.25rem;
+        }
+        .hero {
+          padding: 100px 1.25rem 60px;
+        }
+        section {
+          padding: 70px 1.25rem;
+        }
+        .section-title {
+          font-size: 1.75rem;
+        }
+        .hero-stats {
+          grid-template-columns: 1fr 1fr;
+          gap: 1rem;
+        }
+        .impact-grid {
+          grid-template-columns: 1fr;
+        }
+        .projects-grid {
+          grid-template-columns: 1fr;
+        }
+        .awards-grid {
+          grid-template-columns: 1fr;
+        }
+        .skills-grid {
+          grid-template-columns: 1fr;
+        }
+        .stat-card {
+          padding: 1.25rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav id="navbar">
+      <div class="nav-inner">
+        <a href="#" class="nav-logo">Frances <span>Hu</span></a>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#about">About</a></li>
+          <li><a href="#leadership">Leadership</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#impact">Impact</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#awards">Awards</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger" onclick="toggleNav()">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <div class="hero-badge">Open to opportunities</div>
+          <h1>
+            Engineering Manager.<br /><span class="gradient"
+              >People Leader.</span
+            ><br />AI Pioneer.
+          </h1>
+          <p class="hero-description">
+            19+ years in IT with 10+ years of people management leading
+            multi-national global teams of 20+ across US and China. MBA-educated
+            engineering leader with M2 (Manager of Managers) experience across
+            Microsoft, AWS, and Dell EMC. I build high-performing teams, drive
+            AI transformation, and deliver customer outcomes at scale.
+          </p>
+          <div class="hero-cta">
+            <a href="#leadership" class="btn btn-primary">View Leadership</a>
+            <a href="#projects" class="btn btn-primary">Key Initiatives</a>
+            <a href="#contact" class="btn btn-outline">Get in Touch</a>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-card fade-up">
+            <div class="stat-number">10+</div>
+            <div class="stat-label">Years People Management (M2)</div>
+          </div>
+          <div class="stat-card fade-up">
+            <div class="stat-number">20+</div>
+            <div class="stat-label">Direct Reports Managed Globally</div>
+          </div>
+          <div class="stat-card fade-up">
+            <div class="stat-number">75%</div>
+            <div class="stat-label">Incident Time Reduction via AI</div>
+          </div>
+          <div class="stat-card fade-up">
+            <div class="stat-number">2x</div>
+            <div class="stat-label">
+              ADAS Industry Revenue Doubled via Solution Selling
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <div class="section-inner">
+        <div class="about-grid">
+          <div class="about-text fade-up">
+            <div class="section-label">About Me</div>
+            <h2 class="section-title">
+              Engineering Leader with MBA &<br />10+ Years People Management
+            </h2>
+            <p>
+              I'm Frances Hu, an engineering leader with 19+ years of experience
+              across Microsoft, AWS, and Dell EMC. I hold an MBA from Shanghai
+              Jiao Tong University (one of China's top-ranked programs) and
+              bring over 10 years of people management experience leading
+              multi-national teams as M2 (Manager of Managers).
+            </p>
+            <p>
+              I've managed up to 20 direct reports across the US and China, led
+              the global #1 market share storage product marketing team, and
+              maintained a perfect manager survey score for 4 consecutive years
+              with zero attrition. At Microsoft, I serve as CTO of the Azure
+              China Cloud CSS team.
+            </p>
+            <p>
+              My leadership philosophy centers on developing talent, embedding
+              AI into engineering culture, and driving customer outcomes through
+              operational excellence. I've built AI communities of 490+
+              engineers, delivered 30+ awards across my career, and consistently
+              turned complex technical challenges into scalable business
+              results.
+            </p>
+          </div>
+          <div class="about-highlights fade-up">
+            <div class="highlight-item">
+              <div class="highlight-icon">&#128101;</div>
+              <div class="highlight-content">
+                <h4>People Manager &amp; M2 Leader</h4>
+                <p>
+                  10+ years managing multi-national teams of 20+, M2 (Manager of
+                  Managers), with zero attrition and 4-year perfect survey
+                  scores
+                </p>
+              </div>
+            </div>
+            <div class="highlight-item">
+              <div class="highlight-icon">&#127891;</div>
+              <div class="highlight-content">
+                <h4>MBA, Shanghai Jiao Tong University</h4>
+                <p>
+                  Strategic management, operational leadership, and global
+                  business acumen from one of China's top-ranked MBA programs
+                  (GPA 3.81)
+                </p>
+              </div>
+            </div>
+            <div class="highlight-item">
+              <div class="highlight-icon">&#129302;</div>
+              <div class="highlight-content">
+                <h4>AI Transformation Leader</h4>
+                <p>
+                  Built AI platforms saving 1,000+ engineering hours, drove 75%
+                  incident reduction, and scaled a 490+ member AI engineering
+                  community
+                </p>
+              </div>
+            </div>
+            <div class="highlight-item">
+              <div class="highlight-icon">&#9889;</div>
+              <div class="highlight-content">
+                <h4>Forward-Deployed Customer Leader</h4>
+                <p>
+                  Embedded with Fortune 500 customers, 100% satisfaction track
+                  record, and 2,500+ enterprise customers served globally
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Leadership & Management (NEW dedicated section) -->
+    <section id="leadership">
+      <div class="section-inner">
+        <div class="section-label fade-up">Management</div>
+        <h2 class="section-title fade-up">Leadership & People Management</h2>
+        <p class="section-subtitle fade-up">
+          A decade of proven people management, from building teams from scratch
+          to leading global organizations as M2.
+        </p>
+
+        <div class="impact-grid">
+          <div class="impact-card fade-up">
+            <div class="impact-metric">20+</div>
+            <div class="impact-title">Direct Reports Managed</div>
+            <div class="impact-desc">
+              Led multi-national teams with up to 20 subordinates across the US
+              (70%) and China (30%), managing global business operations and M2
+              responsibilities.
+            </div>
+          </div>
+          <div class="impact-card fade-up">
+            <div class="impact-metric">100</div>
+            <div class="impact-title">Perfect Manager Survey Score</div>
+            <div class="impact-desc">
+              Achieved a perfect "My Leader" score of 100 for 4 consecutive
+              years in Dell's Tell Dell Survey, earning the Rock Star Award
+              every year.
+            </div>
+          </div>
+          <div class="impact-card fade-up">
+            <div class="impact-metric">0%</div>
+            <div class="impact-title">Attrition Rate</div>
+            <div class="impact-desc">
+              Maintained zero attrition across multiple years and roles through
+              strong engagement, career development, and team culture.
+            </div>
+          </div>
+          <div class="impact-card fade-up">
+            <div class="impact-metric">490+</div>
+            <div class="impact-title">AI Community Members Built</div>
+            <div class="impact-desc">
+              Built and sustained a 490+ member AI community within CSS China
+              with highly engaged daily discussions, embedding AI adoption into
+              engineering culture.
+            </div>
+          </div>
+          <div class="impact-card fade-up">
+            <div class="impact-metric">50%</div>
+            <div class="impact-title">Team Growth</div>
+            <div class="impact-desc">
+              Grew team size by 50% in a single half-year as China Site Leader
+              while maintaining zero attrition, demonstrating scalable
+              leadership.
+            </div>
+          </div>
+          <div class="impact-card fade-up">
+            <div class="impact-metric">850+</div>
+            <div class="impact-title">Training Attendances Delivered</div>
+            <div class="impact-desc">
+              Led 10+ sessions with 150 attendees each (50% of total CSS China
+              FTE), including "AI Learning Days" and "AI Agent Days" for IC
+              development.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience">
+      <div class="section-inner">
+        <div class="section-label fade-up">Experience</div>
+        <h2 class="section-title fade-up">Career Journey</h2>
+        <p class="section-subtitle fade-up">
+          19+ years of progressive engineering leadership across top-tier
+          technology companies.
+        </p>
+
+        <div class="timeline">
+          <!-- Microsoft - Current -->
+          <div class="timeline-item fade-up">
+            <div class="timeline-header">
+              <div>
+                <div class="timeline-role">
+                  Sr. Support Escalation Engineer &mdash; CTO, Azure China Cloud
+                  CSS
+                </div>
+                <div class="timeline-company">Microsoft</div>
+              </div>
+              <span class="timeline-date">Oct 2024 &mdash; Present</span>
+            </div>
+            <ul class="timeline-bullets">
+              <li>
+                Technical leader and CTO of the Azure China Cloud CSS team
+                spanning infrastructure, networking, database, AI, and PaaS
+              </li>
+              <li>
+                Led large-scale Azure China regional decommissioning initiative,
+                driving cross-organization alignment to unblock strategic
+                customer migrations and safeguard consumed revenue
+              </li>
+              <li>
+                Designed and shipped an AI-powered incident management platform
+                achieving 75% reduction in Time to Mitigate across 1,598
+                incidents, saving 1,000+ engineering hours
+              </li>
+              <li>
+                Led unified support platform initiative reducing ~90% human
+                error in case handling and eliminating cross-team handoffs
+              </li>
+              <li>
+                Implemented AI-driven knowledge management systems projected to
+                improve new hire engineering efficiency by 80%
+              </li>
+              <li>
+                Led the organization-wide IC Development Program, "AI Learning
+                Days" (10+ sessions, 150 attendees each), and "AI Agent Days"
+              </li>
+              <li>
+                Built a 490+ member AI community embedding AI adoption into the
+                engineering support culture
+              </li>
+              <li>
+                Achieved 100% customer satisfaction as a trusted technical
+                leader with deep full-stack knowledge
+              </li>
+              <li>
+                Collaborated with field teams to support strategic customers on
+                AI and ADAS solutions, contributing to measurable revenue growth
+              </li>
+            </ul>
+          </div>
+
+          <!-- AWS -->
+          <div class="timeline-item fade-up">
+            <div class="timeline-header">
+              <div>
+                <div class="timeline-role">Customer Solutions Manager</div>
+                <div class="timeline-company">Amazon Web Services (AWS)</div>
+              </div>
+              <span class="timeline-date">Sep &mdash; Oct 2024</span>
+            </div>
+            <ul class="timeline-bullets">
+              <li>
+                Drove cloud transformation programs spanning technical,
+                operational, organizational, and educational dimensions
+              </li>
+              <li>
+                Coached enterprise customers on AWS services and solution
+                adoption, serving as the customer's voice within AWS
+              </li>
+              <li>
+                Ensured customer business vision and needs were accurately
+                communicated to AWS leadership, product, and engineering teams
+              </li>
+              <li>AWS Certified Solutions Architect &mdash; Associate</li>
+            </ul>
+          </div>
+
+          <!-- Dell EMC - Global Director -->
+          <div class="timeline-item fade-up">
+            <div class="timeline-header">
+              <div>
+                <div class="timeline-role">
+                  Global Director &mdash; Storage Product Technologist & Product
+                  Management
+                </div>
+                <div class="timeline-company">Dell EMC</div>
+              </div>
+              <span class="timeline-date">Mar 2022 &mdash; Jul 2024</span>
+            </div>
+            <ul class="timeline-bullets">
+              <li>
+                Led multi-national global TME team for the unstructured storage
+                division as technical product management
+              </li>
+              <li>
+                Managed 3 major product lines including global #1 market share
+                scale-out file and object storage, serving 2,500+ enterprise
+                customers (70% Global Top 500)
+              </li>
+              <li>
+                Drove AI/ADAS vertical solution promotion to strategic customers
+                with dozens of wins, shipping 17+ EB of data
+              </li>
+              <li>
+                Created best practices, reference architectures, technical white
+                papers, and POC plans for global sales enablement
+              </li>
+              <li>
+                <strong>Team:</strong> 13 direct reports (70% US, 30% China); 4
+                consecutive years perfect manager survey score (100), Tell Dell
+                Rock Star Award every year
+              </li>
+            </ul>
+          </div>
+
+          <!-- Dell EMC - Sr. Manager -->
+          <div class="timeline-item fade-up">
+            <div class="timeline-header">
+              <div>
+                <div class="timeline-role">
+                  Sr. Manager &mdash; Storage TME & Product Management
+                </div>
+                <div class="timeline-company">Dell EMC</div>
+              </div>
+              <span class="timeline-date">Dec 2019 &mdash; Mar 2022</span>
+            </div>
+            <ul class="timeline-bullets">
+              <li>
+                Led global TME team managing 2 major product lines with #1
+                global market share
+              </li>
+              <li>
+                Drove new product and vertical solution promotion to strategic
+                customers with dozens of wins
+              </li>
+              <li>
+                Built joint solutions with partners and the technical community
+                for the storage division
+              </li>
+              <li>
+                <strong>Team:</strong> 13 direct reports (70% US, 30% China);
+                zero attrition; Tell Dell Rock Star Award (91 score)
+              </li>
+            </ul>
+          </div>
+
+          <!-- Dell EMC - Sr. Principal SA -->
+          <div class="timeline-item fade-up">
+            <div class="timeline-header">
+              <div>
+                <div class="timeline-role">
+                  Sr. Principal Solution Architect &mdash; China Site Leader
+                </div>
+                <div class="timeline-company">Dell EMC</div>
+              </div>
+              <span class="timeline-date">Aug 2017 &mdash; Nov 2019</span>
+            </div>
+            <ul class="timeline-bullets">
+              <li>
+                Led the China Solution Architect and Technical Marketing team to
+                develop vertical solutions for unstructured storage
+              </li>
+              <li>
+                Established trusted technical relationships with 30+ global
+                enterprise clients
+              </li>
+              <li>
+                Doubled the automotive industry revenue within one year; created
+                a new product offering impacting hundreds of millions in revenue
+              </li>
+              <li>
+                Keynote speaker at CIO conferences; 5+ external event speeches
+                in a single year
+              </li>
+              <li>
+                <strong>Team:</strong> 7 direct reports; grew team size 50% in
+                half a year with zero attrition
+              </li>
+            </ul>
+          </div>
+
+          <!-- Dell EMC - Hybrid Cloud Manager -->
+          <div class="timeline-item fade-up">
+            <div class="timeline-header">
+              <div>
+                <div class="timeline-role">
+                  Manager, Hybrid Cloud Engineering
+                </div>
+                <div class="timeline-company">Dell EMC</div>
+              </div>
+              <span class="timeline-date">May 2015 &mdash; Jul 2017</span>
+            </div>
+            <ul class="timeline-bullets">
+              <li>
+                Led engineering team building hybrid cloud solutions for global
+                customers focused on enterprise application lifecycle automation
+                (SaaS)
+              </li>
+              <li>
+                Automated Microsoft applications with monitoring, backup,
+                continuous availability, and disaster recovery on VMware
+                vRealize Automation
+              </li>
+            </ul>
+          </div>
+
+          <!-- Dell EMC - Big Data Manager -->
+          <div class="timeline-item fade-up">
+            <div class="timeline-header">
+              <div>
+                <div class="timeline-role">
+                  Manager, Big Data & Microsoft Solution Engineering
+                </div>
+                <div class="timeline-company">Dell EMC</div>
+              </div>
+              <span class="timeline-date">Apr 2013 &mdash; Apr 2014</span>
+            </div>
+            <ul class="timeline-bullets">
+              <li>
+                Managed a team of 15 solution engineering staff delivering
+                solutions for Microsoft and Big Data workloads
+              </li>
+              <li>
+                Delivered proven solutions, reference architectures, sizing
+                tools, and Enterprise Hybrid Cloud programs
+              </li>
+            </ul>
+          </div>
+
+          <!-- Dell EMC - Earlier -->
+          <div class="timeline-item fade-up">
+            <div class="timeline-header">
+              <div>
+                <div class="timeline-role">
+                  Supervisor / Sr. Solution Engineer / Solution Engineer
+                </div>
+                <div class="timeline-company">Dell EMC</div>
+              </div>
+              <span class="timeline-date">Nov 2009 &mdash; Apr 2013</span>
+            </div>
+            <ul class="timeline-bullets">
+              <li>
+                Lead SME for Microsoft solution development on EMC storage
+                &mdash; performance tuning, best practices, sizing guidelines,
+                and proven solutions
+              </li>
+              <li>
+                Progressed through increasing technical and leadership scope
+                from IC to team supervisor
+              </li>
+            </ul>
+          </div>
+
+          <!-- Microsoft - Original -->
+          <div class="timeline-item fade-up">
+            <div class="timeline-header">
+              <div>
+                <div class="timeline-role">SharePoint Support Engineer</div>
+                <div class="timeline-company">
+                  Microsoft Global Support Center
+                </div>
+              </div>
+              <span class="timeline-date">Jul 2006 &mdash; Nov 2009</span>
+            </div>
+            <ul class="timeline-bullets">
+              <li>
+                Delivered high-quality support for enterprise customers across
+                China, Hong Kong, Southeast Asia, Australia, and New Zealand
+              </li>
+              <li>
+                Achieved 100% "Very Satisfied" customer satisfaction with 100%
+                survey rate
+              </li>
+              <li>
+                Converted from contractor to FTE based on exceptional
+                performance
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section id="impact">
+      <div class="section-inner">
+        <div class="section-label fade-up">Results</div>
+        <h2 class="section-title fade-up">Measurable Impact</h2>
+        <p class="section-subtitle fade-up">
+          Quantified outcomes from leading engineering teams and AI-driven
+          transformation across organizations.
+        </p>
+
+        <div class="impact-grid">
+          <div class="impact-card fade-up">
+            <div class="impact-metric">75%</div>
+            <div class="impact-title">Incident Mitigation Time Reduction</div>
+            <div class="impact-desc">
+              Across 1,598 incidents via AI-powered incident management platform
+              with intelligent automation and assisted root-cause analysis.
+            </div>
+          </div>
+          <div class="impact-card fade-up">
+            <div class="impact-metric">1,000+</div>
+            <div class="impact-title">Engineering Hours Saved</div>
+            <div class="impact-desc">
+              Eliminated repetitive tasks and accelerated root-cause analysis
+              through AI-driven insights and automated escalation readiness.
+            </div>
+          </div>
+          <div class="impact-card fade-up">
+            <div class="impact-metric">2,500+</div>
+            <div class="impact-title">Enterprise Customers Served</div>
+            <div class="impact-desc">
+              Managed product lines serving 2,500+ enterprise customers
+              globally, with 70% being Global Top 500 companies.
+            </div>
+          </div>
+          <div class="impact-card fade-up">
+            <div class="impact-metric">~90%</div>
+            <div class="impact-title">Human Error Elimination</div>
+            <div class="impact-desc">
+              Automated case conversion platform reduced human error by ~90%,
+              eliminating cross-team handoffs and accelerating case handling.
+            </div>
+          </div>
+          <div class="impact-card fade-up">
+            <div class="impact-metric">17+ EB</div>
+            <div class="impact-title">Data Shipped to Customers</div>
+            <div class="impact-desc">
+              Drove AI/ADAS solution wins at Dell EMC, shipping 17+ exabytes of
+              data for strategic enterprise customers globally.
+            </div>
+          </div>
+          <div class="impact-card fade-up">
+            <div class="impact-metric">2x</div>
+            <div class="impact-title">Revenue Growth</div>
+            <div class="impact-desc">
+              Doubled automotive industry revenue within one year and created
+              new product offerings impacting hundreds of millions in revenue.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer Quote -->
+    <div class="quote-section">
+      <div class="quote-inner fade-up">
+        <div class="quote-text">
+          "She is so far the most professional engineer I've ever met &mdash;
+          very customer oriented, very persistent driving things internally, and
+          with very strong technical expertise. I would like to see more
+          engineers like her to support us."
+        </div>
+        <div class="quote-attr">
+          &mdash; Enterprise Customer Leadership Feedback
+        </div>
+      </div>
+    </div>
+
+    <!-- Projects -->
+    <section id="projects">
+      <div class="section-inner">
+        <div class="section-label fade-up">Projects</div>
+        <h2 class="section-title fade-up">Key Initiatives</h2>
+        <p class="section-subtitle fade-up">
+          End-to-end engineering solutions I've designed, built, and shipped.
+        </p>
+
+        <div class="projects-grid">
+          <div class="project-card fade-up">
+            <span class="project-tag tag-ai">AI Platform</span>
+            <h3>AI-Powered Incident Management Platform</h3>
+            <p>
+              Unified execution platform leveraging AI-assisted automation to
+              reduce manual toil, standardize escalation quality, surface
+              similar/historical incidents, and improve cross-team execution
+              consistency at organizational scale. Achieved 75% reduction in
+              incident mitigation time across 1,598 incidents and saved 1,000+
+              engineering hours.
+            </p>
+            <div class="tech-stack">
+              <span class="tech-tag">Azure AI</span>
+              <span class="tech-tag">LLM/Copilot</span>
+              <span class="tech-tag">Power Platform</span>
+              <span class="tech-tag">REST APIs</span>
+            </div>
+          </div>
+          <div class="project-card fade-up">
+            <span class="project-tag tag-sre">SRE / Monitoring</span>
+            <h3>AKS SRE Monitor Agent</h3>
+            <p>
+              Intelligent AI-powered monitoring agent for Azure Kubernetes
+              Service that provides automated health checks, anomaly detection,
+              and proactive alerting for SRE workflows. Already adopted by 5 key
+              enterprise accounts, with early results showing customers can
+              identify end-to-end application root cause in just 4 minutes
+              &mdash; dramatically reducing mean time to diagnosis.
+            </p>
+            <div class="tech-stack">
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">Kubernetes</span>
+              <span class="tech-tag">AKS</span>
+              <span class="tech-tag">AI Agents</span>
+              <span class="tech-tag">Prometheus</span>
+            </div>
+          </div>
+          <div class="project-card fade-up">
+            <span class="project-tag tag-platform">Automation</span>
+            <h3>Unified Support Platform</h3>
+            <p>
+              End-to-end automation platform enabling automated case conversion,
+              reducing ~90% human error, eliminating cross-team handoffs, and
+              significantly accelerating case handling workflows at scale.
+            </p>
+            <div class="tech-stack">
+              <span class="tech-tag">Azure</span>
+              <span class="tech-tag">Automation</span>
+              <span class="tech-tag">APIs</span>
+              <span class="tech-tag">Workflow Engine</span>
+            </div>
+          </div>
+          <div class="project-card fade-up">
+            <span class="project-tag tag-platform">Migration</span>
+            <h3>Cloud Region Migration Monitoring System</h3>
+            <p>
+              Executive-level migration dashboard with tenant mapping, tiered
+              actionable insights, and cross-team coordination capabilities
+              serving 200+ key accounts and strategic enterprise customers.
+            </p>
+            <div class="tech-stack">
+              <span class="tech-tag">Dashboard</span>
+              <span class="tech-tag">Data Analytics</span>
+              <span class="tech-tag">Azure</span>
+              <span class="tech-tag">Power BI</span>
+            </div>
+          </div>
+          <div class="project-card fade-up">
+            <span class="project-tag tag-ai">AI / Knowledge</span>
+            <h3>AI-Driven Knowledge Management System</h3>
+            <p>
+              Intelligent knowledge management platform for cloud support
+              engineering teams, projected to improve new hire engineering
+              efficiency by 80% through AI-powered content retrieval and
+              contextual assistance.
+            </p>
+            <div class="tech-stack">
+              <span class="tech-tag">Azure AI</span>
+              <span class="tech-tag">RAG</span>
+              <span class="tech-tag">LLM</span>
+              <span class="tech-tag">Knowledge Graph</span>
+            </div>
+          </div>
+          <div class="project-card fade-up">
+            <span class="project-tag tag-community">Community</span>
+            <h3>AI Learning & Talent Development Program</h3>
+            <p>
+              Organization-wide IC development program including "AI Learning
+              Days" and "AI Agent Days" with 10+ sessions, 150 attendees per
+              session, and a 490+ member AI community driving engineering
+              innovation.
+            </p>
+            <div class="tech-stack">
+              <span class="tech-tag">AI Agents</span>
+              <span class="tech-tag">Copilot</span>
+              <span class="tech-tag">Training</span>
+              <span class="tech-tag">Community</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Awards -->
+    <section id="awards">
+      <div class="section-inner">
+        <div class="section-label fade-up">Recognition</div>
+        <h2 class="section-title fade-up">Awards & Certifications</h2>
+        <p class="section-subtitle fade-up">
+          30+ awards across career. Recognized for customer impact, innovation,
+          and leadership excellence.
+        </p>
+
+        <div class="awards-grid">
+          <div class="award-card fade-up">
+            <div class="award-icon">&#127942;</div>
+            <div>
+              <div class="award-year">Microsoft</div>
+              <h3>
+                CE&S Individual Award Winner & Transformative Innovators Team
+                Award
+              </h3>
+              <p>
+                Recognized for measurable customer and organizational impact.
+                Team award for unified support platform improving customer
+                experience at scale.
+              </p>
+            </div>
+          </div>
+          <div class="award-card fade-up">
+            <div class="award-icon">&#11088;</div>
+            <div>
+              <div class="award-year">Dell</div>
+              <h3>
+                15 Awards Including Game Changer & Great China President Award
+              </h3>
+              <p>
+                15 awards in two years including 1 Game Changer, 3 Extraordinary
+                awards, and the Dell Great China President Award for outstanding
+                contribution.
+              </p>
+            </div>
+          </div>
+          <div class="award-card fade-up">
+            <div class="award-icon">&#127941;</div>
+            <div>
+              <div class="award-year">EMC</div>
+              <h3>17 Awards: 4 Gold, 7 Silver</h3>
+              <p>
+                17 awards during EMC tenure including 4 Golden Awards and 7
+                Silver Awards. Performance records: 3 Far Exceeds and 5
+                Consistently Exceeds.
+              </p>
+            </div>
+          </div>
+          <div class="award-card fade-up">
+            <div class="award-icon">&#128203;</div>
+            <div>
+              <div class="award-year">Certifications</div>
+              <h3>AWS SA, Azure, AI/ML, VCP, Agile</h3>
+              <p>
+                AWS Certified Solutions Architect &mdash; Associate, Azure
+                Certified, AI/ML Certified, VMware VCP, EMC Certified, Agile
+                Certified.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education" style="background: var(--bg-alt)">
+      <div class="section-inner">
+        <div class="section-label fade-up">Education</div>
+        <h2 class="section-title fade-up">Education</h2>
+
+        <div class="awards-grid">
+          <div class="award-card fade-up">
+            <div
+              class="award-icon"
+              style="background: linear-gradient(135deg, #3b82f6, #8b5cf6)"
+            >
+              &#127891;
+            </div>
+            <div>
+              <div class="award-year">2022 &mdash; 2025</div>
+              <h3>Master of Business Administration (MBA)</h3>
+              <p>
+                Shanghai Jiao Tong University &mdash; one of China's top-ranked
+                MBA programs. Strategic management, operational leadership, and
+                global business acumen. GPA: 3.81
+              </p>
+            </div>
+          </div>
+          <div class="award-card fade-up">
+            <div
+              class="award-icon"
+              style="background: linear-gradient(135deg, #3b82f6, #8b5cf6)"
+            >
+              &#127891;
+            </div>
+            <div>
+              <div class="award-year">2002 &mdash; 2006</div>
+              <h3>Bachelor of Software Engineering</h3>
+              <p>
+                East China Normal University &mdash; one of China's top-ranked
+                universities. Foundation in software engineering, system design,
+                and computer science.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <div class="section-inner">
+        <div class="section-label fade-up">Expertise</div>
+        <h2 class="section-title fade-up">Skills & Technologies</h2>
+        <p class="section-subtitle fade-up">
+          Core competencies across people management, cloud platforms, AI, and
+          customer engineering.
+        </p>
+
+        <div class="skills-grid">
+          <div class="skill-category fade-up">
+            <h3>&#128101; People Management</h3>
+            <div class="skill-list">
+              <div class="skill-item">Multi-National Team Leadership</div>
+              <div class="skill-item">M2 (Manager of Managers)</div>
+              <div class="skill-item">Talent Development & Retention</div>
+              <div class="skill-item">Cross-Org Influence & Negotiation</div>
+              <div class="skill-item">Executive Communication</div>
+              <div class="skill-item">Public Speaking & Evangelism</div>
+            </div>
+          </div>
+          <div class="skill-category fade-up">
+            <h3>&#9729;&#65039; Cloud & Infrastructure</h3>
+            <div class="skill-list">
+              <div class="skill-item">Azure / AWS (Multi-Cloud)</div>
+              <div class="skill-item">Kubernetes / AKS</div>
+              <div class="skill-item">Cloud Migration at Scale</div>
+              <div class="skill-item">SRE & Monitoring</div>
+              <div class="skill-item">Enterprise Storage (Scale-Out)</div>
+              <div class="skill-item">Networking & Virtualization</div>
+            </div>
+          </div>
+          <div class="skill-category fade-up">
+            <h3>&#129302; AI & Automation</h3>
+            <div class="skill-list">
+              <div class="skill-item">AI Agent Development</div>
+              <div class="skill-item">LLM / Copilot Integration</div>
+              <div class="skill-item">AI/ADAS Solutions (with NVIDIA)</div>
+              <div class="skill-item">Workflow Automation</div>
+              <div class="skill-item">AI Adoption Strategy</div>
+              <div class="skill-item">PowerShell & Python</div>
+            </div>
+          </div>
+          <div class="skill-category fade-up">
+            <h3>&#128188; Business & Product</h3>
+            <div class="skill-list">
+              <div class="skill-item">Product Management & Roadmap</div>
+              <div class="skill-item">Solution Architecture & Selling</div>
+              <div class="skill-item">Enterprise Account Management</div>
+              <div class="skill-item">Technical Enablement & RFPs</div>
+              <div class="skill-item">Strategic Management (MBA)</div>
+              <div class="skill-item">Bilingual: English & Mandarin</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="section-inner">
+        <div class="section-label fade-up">Contact</div>
+        <h2 class="section-title fade-up" style="max-width: none">
+          Let's Connect
+        </h2>
+        <p
+          class="section-subtitle fade-up"
+          style="margin-left: auto; margin-right: auto; text-align: center"
+        >
+          I'm always interested in conversations about engineering leadership,
+          people management, AI-driven operations, and building great customer
+          experiences.
+        </p>
+        <div class="contact-links fade-up">
+          <a
+            href="https://www.linkedin.com/in/frances-hu-640aa422/"
+            class="contact-card"
+            target="_blank"
+          >
+            <span class="contact-icon">&#128279;</span>
+            LinkedIn
+          </a>
+          <a href="mailto:fhu1208@gmail.com" class="contact-card">
+            <span class="contact-icon">&#9993;&#65039;</span>
+            Email
+          </a>
+          <a href="tel:+8613816229148" class="contact-card">
+            <span class="contact-icon">&#128222;</span>
+            +86-138-1622-9148
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p>&copy; 2026 Frances Hu. Built with purpose.</p>
+    </footer>
+
+    <script>
+      // Navigation scroll effect
+      const navbar = document.getElementById("navbar");
+      window.addEventListener("scroll", () => {
+        navbar.classList.toggle("scrolled", window.scrollY > 20);
+      });
+
+      // Mobile nav toggle
+      function toggleNav() {
+        document.getElementById("navLinks").classList.toggle("open");
+      }
+
+      // Close mobile nav on link click
+      document.querySelectorAll(".nav-links a").forEach((link) => {
+        link.addEventListener("click", () => {
+          document.getElementById("navLinks").classList.remove("open");
+        });
+      });
+
+      // Intersection Observer for fade-up animations
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry, index) => {
+            if (entry.isIntersecting) {
+              // Stagger animation for siblings
+              const siblings =
+                entry.target.parentElement.querySelectorAll(".fade-up");
+              const idx = Array.from(siblings).indexOf(entry.target);
+              setTimeout(() => {
+                entry.target.classList.add("visible");
+              }, idx * 100);
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.1,
+          rootMargin: "0px 0px -50px 0px",
+        },
+      );
+
+      document
+        .querySelectorAll(".fade-up")
+        .forEach((el) => observer.observe(el));
+
+      // Smooth scroll for anchor links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
